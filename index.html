@@ -1,152 +1,64 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Shadow Fight - Arena Battle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-body {
-    background: #080d18;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 20px 10px;
-}
+<div class="game-container">
+    <header>
+        <h1>SHADOW FIGHT</h1>
+        <p>ARENA BATTLE</p>
+    </header>
 
-.game-container {
-    max-width: 950px;
-    margin: auto;
-}
+    <div class="score">
+        <span>PLAYER</span>
+        <span id="timer">60</span>
+        <span>CPU</span>
+    </div>
 
-header {
-    padding: 15px;
-}
+    <div class="health-container">
+        <div class="health-box">
+            <div id="playerHealth" class="health player-health"></div>
+        </div>
+        <div class="health-box">
+            <div id="enemyHealth" class="health enemy-health"></div>
+        </div>
+    </div>
 
-header h1 {
-    color: #00d9ff;
-    letter-spacing: 5px;
-    font-size: 32px;
-}
+    <canvas id="gameCanvas" width="900" height="450"></canvas>
 
-header p {
-    color: #ff4757;
-    letter-spacing: 6px;
-    margin-top: 8px;
-}
+    <h2 id="message">READY TO FIGHT?</h2>
 
-.score {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 5px;
-    font-weight: bold;
-}
+    <button id="startBtn" class="start-btn">
+        MULAI PERTARUNGAN
+    </button>
 
-#timer {
-    color: #ffd32a;
-    font-size: 25px;
-}
+    <div class="controls">
+        <div class="control-group">
+            <button data-key="left">◀</button>
+            <button data-key="right">▶</button>
+            <button data-key="jump">▲</button>
+        </div>
 
-.health-container {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-}
+        <div class="control-group">
+            <button data-key="punch">PUKUL</button>
+            <button data-key="kick">TENDANG</button>
+            <button data-key="block">BERTAHAN</button>
+        </div>
+    </div>
 
-.health-box {
-    background: #343b4b;
-    width: 50%;
-    height: 20px;
-    border: 2px solid white;
-}
+    <p class="instructions">
+        PC: A/D bergerak, W melompat, J pukul,
+        K tendang, L bertahan.
+    </p>
+</div>
 
-.health {
-    height: 100%;
-    width: 100%;
-    transition: width 0.15s;
-}
-
-.player-health {
-    background: #00e676;
-}
-
-.enemy-health {
-    background: #ff4757;
-    margin-left: auto;
-}
-
-canvas {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 3px solid #00d9ff;
-    border-radius: 8px;
-    background: #141d32;
-}
-
-#message {
-    color: #ffd32a;
-    margin: 15px;
-    min-height: 28px;
-    font-size: 20px;
-}
-
-button {
-    border: none;
-    border-radius: 8px;
-    padding: 14px 18px;
-    font-weight: bold;
-    background: #1e90ff;
-    color: white;
-    cursor: pointer;
-    touch-action: none;
-    user-select: none;
-}
-
-button:active {
-    background: #ff4757;
-    transform: scale(0.95);
-}
-
-.start-btn {
-    background: #e84118;
-    padding: 15px 30px;
-    margin: 5px;
-}
-
-.controls {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.control-group {
-    display: flex;
-    gap: 6px;
-}
-
-.instructions {
-    color: #aaa;
-    font-size: 12px;
-    margin-top: 20px;
-}
-
-@media(max-width: 500px) {
-    header h1 {
-        font-size: 25px;
-    }
-
-    button {
-        padding: 13px 12px;
-        font-size: 11px;
-    }
-
-    .controls {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .control-group {
-        justify-content: center;
-    }
-}
+<script src="script.js"></script>
+</body>
+</html>
