@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Fight 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header>
+      <h1>SHADOW FIGHT</h1>
+      <p>3D STICKMAN ARENA</p>
+    </header>
+
+    <section class="hud">
+      <div class="fighter-info">
+        <span>PLAYER</span>
+        <div class="bar"><div id="playerHealth"></div></div>
+      </div>
+      <div id="timer" class="timer">60</div>
+      <div class="fighter-info enemy-info">
+        <span>ENEMY</span>
+        <div class="bar"><div id="enemyHealth"></div></div>
+      </div>
+    </section>
+
+    <section id="arena">
+      <div id="loading">MEMUAT ARENA 3D...</div>
+    </section>
+
+    <div id="message" role="status">SIAP BERTARUNG?</div>
+    <button id="startBtn" class="start">MULAI PERTARUNGAN</button>
+
+    <section class="controls">
+      <div class="movement">
+        <button data-action="left" aria-label="Kiri">◀</button>
+        <button data-action="right" aria-label="Kanan">▶</button>
+        <button data-action="jump" aria-label="Lompat">▲</button>
+      </div>
+      <div class="combat">
+        <button data-action="punch">PUKUL</button>
+        <button data-action="kick">TENDANG</button>
+        <button data-action="block">BLOK</button>
+      </div>
+    </section>
+    <footer>A/D: Bergerak · W: Lompat · J: Pukul · K: Tendang · L: Blok</footer>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
